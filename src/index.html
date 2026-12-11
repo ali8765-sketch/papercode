@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperCode</title>
+<meta name="description" content="Write your first program with paper cards. Free, offline, no account.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1><span class="mark" aria-hidden="true"></span>PaperCode</h1>
+    <p data-t="tagline"></p>
+  </div>
+  <div class="top-controls">
+    <label class="sr-only" for="lang" data-t="language"></label>
+    <select id="lang"></select>
+    <label class="check"><input type="checkbox" id="speak"><span data-t="readAloud"></span></label>
+    <button class="btn" id="print-btn" type="button"><span aria-hidden="true">🖨</span><span data-t="printCards"></span></button>
+  </div>
+</header>
+
+<nav class="levels" id="levels" data-t-aria="navLevels"></nav>
+
+<main class="layout">
+  <section class="panel" aria-labelledby="program-h">
+    <div class="tabs" role="tablist" data-t-aria="navInput">
+      <button role="tab" id="tab-camera" aria-controls="pane-camera" aria-selected="true" data-mode="camera"><span aria-hidden="true">📷 </span><span data-t="modeCamera"></span></button>
+      <button role="tab" id="tab-photo" aria-controls="pane-photo" aria-selected="false" data-mode="photo" tabindex="-1"><span aria-hidden="true">🖼 </span><span data-t="modePhoto"></span></button>
+      <button role="tab" id="tab-tap" aria-controls="pane-tap" aria-selected="false" data-mode="tap" tabindex="-1"><span aria-hidden="true">👆 </span><span data-t="modeTap"></span></button>
+    </div>
+
+    <div role="tabpanel" id="pane-camera" aria-labelledby="tab-camera">
+      <p class="help" data-t="cameraHelp"></p>
+      <div class="view"><canvas id="cam-canvas" width="800" height="450" hidden></canvas><div class="placeholder" id="cam-placeholder">📷</div></div>
+      <div class="controls"><button class="btn primary" id="cam-btn" type="button" data-t="cameraStart"></button></div>
+      <p class="status" id="cam-status" role="status" aria-live="polite"></p>
+      <video id="video" playsinline muted hidden></video>
+    </div>
+
+    <div role="tabpanel" id="pane-photo" aria-labelledby="tab-photo" hidden>
+      <p class="help" data-t="photoHelp"></p>
+      <label class="btn primary" for="photo-input"><span aria-hidden="true">🖼</span><span data-t="photoPick"></span></label>
+      <input type="file" id="photo-input" accept="image/*" capture="environment" class="sr-only">
+      <div class="view" style="margin-top:10px"><canvas id="photo-canvas" width="800" height="450" hidden></canvas></div>
+      <p class="status" id="photo-status" role="status" aria-live="polite"></p>
+    </div>
+
+    <div role="tabpanel" id="pane-tap" aria-labelledby="tab-tap" hidden>
+      <p class="help" data-t="tapHelp"></p>
+      <div class="palette" id="palette"></div>
+    </div>
+
+    <h2 id="program-h" style="margin-top:16px"><span data-t="program"></span></h2>
+    <div class="controls" style="margin-top:0;margin-bottom:8px">
+      <button class="btn small" id="starter-btn" type="button" hidden data-t="loadStarter"></button>
+      <button class="btn small" id="clear-btn" type="button" data-t="clear"></button>
+    </div>
+    <ol class="program" id="program"></ol>
+    <p class="errors" id="errors" role="alert"></p>
+    <h3 data-t="python"></h3>
+    <pre class="python" id="python" aria-label="Python"></pre>
+  </section>
+
+  <section class="panel" aria-labelledby="mission-h">
+    <h2 id="mission-h"></h2>
+    <p class="mission" id="mission"></p>
+    <p class="star-goal" id="star-goal"></p>
+    <div class="world-wrap"><svg class="world" id="world" role="group" aria-describedby="board-desc"></svg></div>
+    <p class="sr-only" id="board-desc"></p>
+    <p class="sr-only" id="announce" aria-live="polite"></p>
+    <p class="gemcount" id="gemcount"></p>
+    <div class="controls">
+      <button class="btn primary" id="run-btn" type="button"><span aria-hidden="true">▶</span><span data-t="run"></span></button>
+      <button class="btn" id="step-btn" type="button"><span aria-hidden="true">⏭</span><span data-t="step"></span></button>
+      <button class="btn" id="reset-btn" type="button"><span aria-hidden="true">↺</span><span data-t="reset"></span></button>
+      <label class="speed"><span data-t="speed"></span><input type="range" id="speed" min="1" max="5" value="3"></label>
+      <label class="check"><input type="checkbox" id="predict"><span data-t="predict"></span></label>
+    </div>
+    <div class="result" id="result" role="status" aria-live="polite"></div>
+    <details class="trace" open>
+      <summary data-t="steps"></summary>
+      <ol id="trace"></ol>
+    </details>
+  </section>
+</main>
+
+<footer class="bottom">
+  <p><strong data-t="offline"></strong></p>
+  <p data-t="about"></p>
+</footer>
+
+<section id="print-sheet" aria-hidden="true"></section>
+
+<script src="../vendor/cv.js"></script>
+<script src="../vendor/aruco.js"></script>
+<script src="engine.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
